@@ -202,9 +202,30 @@ public class DocumentActionAdapter {
 		request.setAttribute("character", characterResponseDto.getCharacter());
 	}
 	
+	public void printArticle() {
+		CharacterDto characterDto = new CharacterDto();
+		characterDto.setTaluka(request.getParameter("taluka"));
+		characterDto.setDistrict(request.getParameter("district"));
+		CharacterResponseDto characterResponseDto = documentService.printArticle(characterDto);
+		request.setAttribute("taluka", characterResponseDto.getTaluka());
+		request.setAttribute("district", characterResponseDto.getDistrict());
+	}
+	
 	public boolean downlaodFile() {
 		ResultResponse resultResponse=documentService.downlaodFile();
 		return resultResponse.isSuccess();
 	}
 
+
+	public String generateArticle() {
+
+		StudentIdsDto studentIdsDto = new StudentIdsDto();
+		studentIdsDto.setStudentIds(request.getParameterValues("studentIDs"));
+		ParentDto parentDto = documentService.GenerateCharacterCertificate(studentIdsDto);
+		if (parentDto != null) {
+			httpSession.setAttribute("studentdetailsbonafide", parentDto.getParents());
+			return "articleprint";
+		}
+		return null;
+	}
 }

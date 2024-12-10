@@ -791,6 +791,16 @@ public class DocumentService {
 		characterResponseDto.setCharacter(character);
 		return characterResponseDto;
 	}
+	
+	
+	public CharacterResponseDto printArticle(CharacterDto characterDto) {
+		CharacterResponseDto characterResponseDto = new CharacterResponseDto();
+		String taluka= characterDto.getTaluka();
+		String district= characterDto.getDistrict();
+		characterResponseDto.setTaluka(taluka);
+		characterResponseDto.setDistrict(district);
+		return characterResponseDto;
+	}
 
 
 	public ParentDto GenerateCharacterCertificate(StudentIdsDto studentIdsDto) {

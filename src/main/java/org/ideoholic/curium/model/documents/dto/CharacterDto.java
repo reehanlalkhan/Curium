@@ -15,4 +15,6 @@ import lombok.NoArgsConstructor;
 public class CharacterDto {
 
 	private String characterStudent;
+	private String taluka;
+	private String district;
 }

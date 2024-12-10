@@ -11,5 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class CharacterResponseDto {
 	private String character;
+	private String taluka;
+	private String district;
 
 }
