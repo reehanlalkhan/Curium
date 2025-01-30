@@ -15,7 +15,8 @@ import javax.servlet.http.HttpServletResponse;
 @Controller
 @RequestMapping("/LibraryProcess")
 public class LibraryAction {
-    @Autowired
+
+	@Autowired
     private HttpServletRequest request;
 
     @Autowired
@@ -110,9 +111,7 @@ public class LibraryAction {
 
     @PostMapping("/updateBook")
     public String updateBook() {
-
         libraryActionAdapter.updateBookitems();
         return viewbooks();
     }
-
 }
